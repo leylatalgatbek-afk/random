@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books</title>
+  </head>
+  <body>
+    <input class="name" placeholder="Name" />
+    <input class="year" placeholder="Year" />
+    <button class="add">Add</button>
+
+    <div class="result"></div>
+
+    <input class="filterYear" placeholder="Filter year" />
+    <button class="filter">Filter by year</button>
+    <button class="all">SHOW ALL</button>
+
+    <script>
+      const name = document.querySelector(".name");
+      const year = document.querySelector(".year");
+      const add = document.querySelector(".add");
+      const result = document.querySelector(".result");
+      const filterYear = document.querySelector(".filterYear");
+      const btn = document.querySelector(".filter");
+      const allBtn = document.querySelector(".all");
+
+      const books = [];
+
+      function render(list) {
+        result.innerHTML = "";
+        list.forEach((book) => {
+          const p = document.createElement("p");
+          p.textContent = book.name + " - " + book.year;
+          result.appendChild(p);
+        });
+      }
+
+      add.addEventListener("click", () => {
+        if (name.value === "" || year.value === "") {
+          result.textContent = "Enter something";
+          return;
+        }
+
+        books.push({
+          name: name.value,
+          year: Number(year.value),
+        });
+
+        name.value = "";
+        year.value = "";
+        render(books);
+      });
+
+      btn.addEventListener("click", () => {
+        const y = Number(filterYear.value);
+        const filtered = books.filter((book) => book.year === y);
+        render(filtered);
+      });
+
+      allBtn.addEventListener("click", () => {
+        render(books);
+      });
+    </script>
+  </body>
+</html>

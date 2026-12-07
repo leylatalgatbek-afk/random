@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="result"></div>
+    <div class="class"></div>
+    <div class="new"></div>
+
+    <input class="search" placeholder="Search product..." />
+    <div class="resultt"></div>
+
+    <div class="workresult"></div>
+
+    <div class="div"></div>
+
+    <div class="resul"></div>
+
+    <div class="shopping">
+      <h2>My Shopping List for books 🛒</h2>
+
+      <input class="item-input" placeholder="Enter your product..." />
+
+      <button class="add">Add</button>
+
+      <div class="shopping-list"></div>
+    </div>
+
+    <div class="movie-app">
+      <h2>🎬 Movie Search</h2>
+
+      <input class="movie-input" placeholder="Search movie..." />
+
+      <button class="movie-btn">Search</button>
+
+      <div class="movie-list"></div>
+    </div>
+
+    <script>
+      const products = [
+        { name: "Phone", price: 150000 },
+        { name: "Mouse", price: 5000 },
+        { name: "Keyboard", price: 25000 },
+        { name: "Watch", price: 8000 },
+        { name: "Laptop", price: 350000 },
+      ];
+      const result = document.querySelector(".result");
+
+      products.forEach((product) => {
+        result.innerHTML += `<p>Price: ${product.price}</p>`;
+      });
+
+      const students = [
+        { name: "Dias", age: 18 },
+        { name: "Amina", age: 19 },
+        { name: "Aru", age: 17 },
+        { name: "Miras", age: 20 },
+      ];
+
+      const res = document.querySelector(".class");
+
+      students.forEach((stu) => {
+        res.innerHTML += `<h3>${stu.name}</h3>
+              <p>age is: ${stu.age}</p>`;
+      });
+
+      const productss = [
+        { name: "Phone", price: 150000 },
+        { name: "Mouse", price: 5000 },
+        { name: "Keyboard", price: 25000 },
+        { name: "Watch", price: 8000 },
+        { name: "Laptop", price: 350000 },
+      ];
+      const final = document.querySelector(".new");
+
+      const expensiveProducts = productss.filter((res) => {
+        return res.price >= 10000;
+      });
+
+      expensiveProducts.forEach((expensiveProducts) => {
+        final.innerHTML += `<p>High than 10000:  ${expensiveProducts.name}</p>
+              <p>${expensiveProducts.price}</p>`;
+      });
+
+      const productts = [
+        { name: "Phone", price: 150000 },
+        { name: "Mouse", price: 5000 },
+        { name: "Keyboard", price: 25000 },
+        { name: "Watch", price: 8000 },
+        { name: "Laptop", price: 350000 },
+      ];
+      const resultt = document.querySelector(".resultt");
+      const input = document.querySelector(".search");
+
+      input.addEventListener("input", () => {
+        const search = input.value;
+        const filtered = productts.filter((product) => {
+          return product.name.includes(search);
+        });
+        resultt.innerHTML = "";
+
+        filtered.forEach((product) => {
+          resultt.innerHTML += `<h3>${product.name}</h3>
+      <p>Price: ${product.price}</p>`;
+        });
+      });
+
+      const workers = ["Aruzhan", "Leyla", "Dias", "Amina"];
+
+      const workresult = document.querySelector(".workresult");
+      workers.forEach((worker) => {
+        workresult.innerHTML += `<p>${worker}</p>`;
+      });
+
+      const tex = [
+        { name: "Phone", price: 150000 },
+        { name: "Laptop", price: 350000 },
+        { name: "Headphones", price: 25000 },
+      ];
+
+      const div = document.querySelector(".div");
+
+      tex.forEach((things) => {
+        div.innerHTML += `<p>${things.name}</p>
+              <p>${things.price}</p>`;
+      });
+
+      const people = [
+        { name: "Aruzhan", age: 17 },
+        { name: "Dias", age: 22 },
+        { name: "Amina", age: 19 },
+        { name: "Alikhan", age: 15 },
+      ];
+
+      const resul = document.querySelector(".resul");
+
+      const filtered = people.filter((peoples) => {
+        return peoples.age >= 18;
+      });
+
+      filtered.forEach((people) => {
+        resul.innerHTML += `<p>${people.name}</p>
+              <p>${people.age}</p>`;
+      });
+
+      const books = [
+        { title: "Harry Potter", author: "J.K. Rowling", year: 1997 },
+        { title: "The Hobbit", author: "J.R.R. Tolkien", year: 1937 },
+        { title: "Matilda", author: "Roald Dahl", year: 1988 },
+        { title: "Wonder", author: "R.J. Palacio", year: 2012 },
+      ];
+      const iinput = document.querySelector(".item-input");
+      const add = document.querySelector(".add");
+      const shopping = document.querySelector(".shopping-list");
+
+      add.addEventListener("click", () => {
+        const find = iinput.value;
+        const pro = books.filter((book) => {
+          return book.year <= 2000;
+        });
+
+        pro.forEach((some) => {
+          shopping.innerHTML += `<p>${some.title} - ${some.author} - ${some.year} </p>`;
+        });
+
+        iinput.value = "";
+      });
+
+      const movies = [
+        { title: "Avatar", genre: "Fantasy", year: 2009 },
+        { title: "Titanic", genre: "Romance", year: 1997 },
+        { title: "Frozen", genre: "Animation", year: 2013 },
+        { title: "Joker", genre: "Drama", year: 2019 },
+        { title: "Coco", genre: "Animation", year: 2017 },
+        { title: "Interstellar", genre: "Sci-Fi", year: 2014 },
+      ];
+
+      const inputmuv = document.querySelector(".movie-input");
+      const btnmuv = document.querySelector(".movie-btn");
+      const resultmuv = document.querySelector(".movie-list");
+
+      btnmuv.addEventListener("click", () => {
+        const filtered = inputmuv.value;
+        if (filtered === "") {
+          resultmuv.textContent = "Write something";
+        } else {
+          const bbb = movies.filter((muv) => {
+            return muv.title.includes(filtered);
+          });
+
+          bbb.forEach((muvi) => {
+            resultmuv.innerHTML += `<p>${muvi.title} - ${muvi.genre} - ${muvi.year} - </p>`;
+          });
+
+          inputmuv.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>

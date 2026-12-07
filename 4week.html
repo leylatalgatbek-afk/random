@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input class="name" type="text" placeholder="Your name" />
+    <input class="age" type="number" placeholder="Your age" />
+    <input class="city" type="text" placeholder="Your city" />
+    <button class="btn">Click</button>
+    <p class="result"></p>
+    <p class="resultage"></p>
+    <p class="resultcity"></p>
+
+    <input class="text" type="text" placeholder="name" />
+    <button class="down">click me</button>
+    <p class="place"></p>
+
+    <input class="year" type="number" placeholder="your yaer" />
+    <button class="button">Canculate</button>
+    <p class="num"></p>
+
+    <input class="password" type="number" placeholder="Write password" />
+    <input class="passwordd" type="number" placeholder="Return password" />
+    <button class="btnn">check</button>
+    <h3 class="res"></h3>
+
+    <input class="greads" type="number" />
+    <button class="click">what</button>
+    <p class="hz"></p>
+
+    <form>
+      <input class="namee" type="text" placeholder="name" />
+      <input class="agee" type="number" placeholder="age" />
+      <button class="bttn" type="submit">Submit</button>
+    </form>
+    <h2 class="resultt"></h2>
+
+    <form class="registration">
+      <input class="nickname" type="text" placeholder="Your nickname" />
+      <input class="email" type="email" placeholder="Your email" />
+      <input class="secret" type="password" placeholder="Create password" />
+
+      <button type="submit">Register</button>
+    </form>
+
+    <h2 class="response"></h2>
+
+    <script>
+      const name = document.querySelector(".name");
+      const age = document.querySelector(".age");
+      const city = document.querySelector(".city");
+      const btn = document.querySelector(".btn");
+      const result = document.querySelector(".result");
+      const resultage = document.querySelector(".resultage");
+      const resultcity = document.querySelector(".resultcity");
+
+      btn.addEventListener("click", () => {
+        if (name.value === "" || age.value === "" || city.value === "") {
+          result.textContent = "Please fill all fields!";
+        } else {
+          result.textContent = "Name: " + name.value;
+          resultage.textContent = "Age: " + age.value;
+          resultcity.textContent = "City: " + city.value;
+        }
+      });
+
+      const text = document.querySelector(".text");
+      const down = document.querySelector(".down");
+      const place = document.querySelector(".place");
+      down.addEventListener("click", () => {
+        place.textContent = "Hello " + text.value + ", to my websaid ";
+      });
+
+      const year = document.querySelector(".year");
+      const button = document.querySelector(".button");
+      const num = document.querySelector(".num");
+
+      button.addEventListener("click", () => {
+        if (year.value >= 2026 || year.value <= 0) {
+          num.textContent = "This year isn't count";
+        } else num.textContent = 2026 - year.value;
+      });
+
+      const password = document.querySelector(".password");
+      const passwordd = document.querySelector(".passwordd");
+      const btnn = document.querySelector(".btnn");
+      const res = document.querySelector(".res");
+
+      btnn.addEventListener("click", () => {
+        if (password.value === passwordd.value) {
+          res.textContent = "Password is correct!";
+        } else res.textContent = "Passwords do not match!";
+      });
+
+      const greads = document.querySelector(".greads");
+      const click = document.querySelector(".click");
+      const hz = document.querySelector(".hz");
+
+      click.addEventListener("click", () => {
+        if (greads.value === "") {
+          hz.textContent = "Enter your grade!";
+        } else if (greads.value < 0 || greads.value > 100) {
+          hz.textContent = "Invalid grade!";
+        } else if (greads.value >= 90 && greads.value <= 100) {
+          hz.textContent = "Excellent";
+        } else if (greads.value >= 70 && greads.value <= 89) {
+          hz.textContent = "Good";
+        } else if (greads.value >= 50 && greads.value <= 69) {
+          hz.textContent = "Satisfactory";
+        } else {
+          hz.textContent = "Failed";
+        }
+      });
+
+      const form = document.querySelector("form");
+      const namee = document.querySelector(".namee");
+      const agee = document.querySelector(".agee");
+      const resultt = document.querySelector(".resultt");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (namee.value === "" || agee.value === "") {
+          resultt.textContent = "Please fill all fields!";
+        } else
+          resultt.textContent = "Name " + namee.value + ", Age " + agee.value;
+      });
+
+      const nickname = document.querySelector(".nickname");
+      const email = document.querySelector(".email");
+      const secret = document.querySelector(".secret");
+      const registration = document.querySelector(".registration");
+      const response = document.querySelector(".response");
+
+      registration.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (nickname.value === "" || email.value === "" || secret.value === "")
+          response.textContent = "Please fill all fields!";
+        else localStorage.setItem("Name: ", nickname.value);
+        localStorage.setItem("Email: ", email.value);
+        localStorage.setItem("Password: ", secret.value);
+
+        response.textContent = " Registration successful!";
+      });
+
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Users</h2>
+    <div id="result"></div>
+
+    <h2>Users</h2>
+    <div id="results"></div>
+
+    <h1>REsult ASAW</h1>
+    <div id="newresult"></div>
+    <div id="newresultt"></div>
+    <script>
+      const hotel = {
+        name: "QWERTY",
+        city: "Almaty",
+        year: 1997,
+      };
+
+      const next = JSON.stringify(hotel);
+      console.log(next);
+
+      const student = {
+        name: "Leyla",
+        age: 18,
+        course: "Programming",
+      };
+      const answer = JSON.stringify(student);
+      console.log(answer);
+
+      const studentt = `{
+        "name": "Leyla",
+        "age": 18,
+        "course": "Programming"
+      }`;
+      const par = JSON.parse(studentt);
+      console.log(par.name);
+
+      const product = {
+        name: "Laptop",
+        price: 350000,
+        category: "Electronics",
+      };
+
+      const neww = JSON.stringify(product);
+      console.log(neww);
+
+      const web = JSON.parse(neww);
+
+      console.log(web.name);
+      console.log(web.category);
+
+      const result = document.querySelector("#result");
+
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then((Response) => Response.json())
+        .then((data) => {
+          data.forEach((element) => {
+            result.innerHTML += `<div>
+                <h4>${element.name}</h4> <p>${element.age}</p></div>`;
+          });
+        });
+
+      const res = document.querySelector("#results");
+
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then((Response) => Response.json())
+        .then((data) => {
+          data.forEach((elem) => {
+            res.innerHTML += `<p>${elem.name}</p>`;
+          });
+        });
+
+      const resul = document.querySelector("#newresult");
+
+      async function find() {
+        const Response = await fetch(
+          "https://jsonplaceholder.typicode.com/posts",
+        );
+        const name = await Response.json();
+
+        name.forEach((qwert) => {
+          resul.innerHTML += `<p>${qwert.title}</p>`;
+        });
+      }
+      find();
+
+      const resull = document.querySelector("#newresultt");
+
+      async function asdf() {
+        try {
+          const Response = await fetch(
+            "https://jsonplaceholder.typicode.com/posts",
+          );
+          const data = await Response.json();
+          data.forEach((mmm) => {
+            resull.innerHTML += `<h5>${mmm.body}</h5>`;
+          });
+        } catch (error) {
+          console.log("error:", error);
+        }
+      }
+      asdf();
+    </script>
+  </body>
+</html>

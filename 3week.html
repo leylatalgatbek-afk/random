@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM сабағы</title>
+  </head>
+  <body>
+    <h1 class="title">Менің сайтым</h1>
+    <p id="result">Бұл ескі мәтін</p>
+    <button>click me</button>
+    <div style="width: 100px; height: 100px; background-color: aqua"></div>
+
+    <div class="boxx">
+      <h2>Ескі тақырып</h2>
+    </div>
+
+    <button class="add">Қосу</button>
+    <div class="list"></div>
+
+    <h1 class="title">Hello</h1>
+    <p class="description">Old text</p>
+    <button class="btn">Change</button>
+
+    <div class="box"></div>
+    <button class="addd">Add</button>
+
+    <h1 class="name1">Hello</h1>
+    <p class="name2">Old text</p>
+    <button class="clickme">Change</button>
+
+    <div class="bo"></div>
+    <button class="ad">Add new</button>
+
+    <h1 class="number">0</h1>
+    <button class="plus">Plus</button>
+    <button class="minus">Minus</button>
+    <div style="display: flex; gap: 10px">
+      <button
+        class="first"
+        style="width: 300px; height: 100px; background-color: azure"
+      >
+        1
+      </button>
+      <button
+        class="secnd"
+        style="width: 300px; height: 100px; background-color: azure"
+      >
+        2
+      </button>
+    </div>
+
+    <script>
+      const first = document.querySelector(".first");
+      const secnd = document.querySelector(".secnd");
+
+      first.addEventListener("click", () => {
+        first.style.backgroundColor = "blue";
+        secnd.style.backgroundColor = "red";
+      });
+
+      secnd.addEventListener("click", () => {
+        secnd.style.backgroundColor = "blue";
+        first.style.backgroundColor = "red";
+      });
+
+      const text = document.querySelector(".title");
+      const des = document.querySelector(".description");
+      const button = document.querySelector(".btn");
+      button.addEventListener("click", () => {
+        text.innerHTML = `
+          <h1>Welcome Leyla</h1>`;
+        des.innerHTML = `
+          <p>I am learning JavaScript</p>`;
+      });
+
+      const box = document.querySelector(".box");
+      const addd = document.querySelector(".addd");
+
+      addd.addEventListener("click", () => {
+        const tex = document.createElement("p");
+        tex.textContent = "New Element";
+        box.appendChild(tex);
+      });
+
+      const btn = document.querySelector("button");
+      const div = document.querySelector("div");
+      const newText = document.createElement("p");
+
+      newText.textContent = "New topic is easy";
+      btn.addEventListener("click", () => {
+        div.appendChild(newText);
+      });
+
+      const boxx = document.querySelector(".boxx");
+      boxx.innerHTML = `
+            <h1>"Hello Leyla"</h1>
+            <p>"I am learning DOM"</p>`;
+
+      const texts = document.querySelector(".list");
+      const btnn = document.querySelector(".add");
+
+      btnn.addEventListener("click", () => {
+        const neew = document.createElement("p");
+        neew.textContent = "Мен жаңа тапсырмамын";
+        text.appendChild(neew);
+      });
+
+      const one = document.querySelector(".name1");
+      const two = document.querySelector(".name2");
+      const click = document.querySelector(".clickme");
+
+      click.addEventListener("click", () => {
+        one.innerHTML = `
+          <h1>Welcome to my website</h1>`;
+        two.innerHTML = `
+          <p>I am learning JavaScript</p>`;
+      });
+
+      const bo = document.querySelector(".bo");
+      const ad = document.querySelector(".ad");
+
+      ad.addEventListener("click", () => {
+        const neww = document.createElement("p");
+        neww.textContent = "New text added";
+        bo.appendChild(neww);
+      });
+    </script>
+  </body>
+</html>

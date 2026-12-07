@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping List</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f3efff;
+      }
+
+      .container {
+        width: 420px;
+        padding: 35px;
+        background: white;
+        border-radius: 25px;
+        box-shadow: 0 10px 35px rgba(70, 40, 120, 0.12);
+      }
+
+      h1 {
+        text-align: center;
+        color: #7041c5;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #999;
+        margin-bottom: 25px;
+        font-size: 14px;
+      }
+
+      .input-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      .product {
+        flex: 1;
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .product:focus {
+        border-color: #8656d9;
+      }
+
+      .add {
+        padding: 13px 18px;
+        border: none;
+        border-radius: 10px;
+        background: #8050d4;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .add:hover {
+        background: #6739b5;
+      }
+
+      h3 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: #444;
+      }
+
+      .result {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .message {
+        text-align: center;
+        color: #aaa;
+        font-size: 14px;
+        padding: 15px 0;
+      }
+
+      .task {
+        padding: 12px;
+        background: #f7f3ff;
+        border-radius: 10px;
+        color: #444;
+      }
+
+      .error {
+        color: #e05252;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>My Shopping List 🛍️</h1>
+      <p class="subtitle">Let's organize your shopping!</p>
+
+      <div class="input-group">
+        <input class="product" type="text" placeholder="Enter product..." />
+
+        <button class="add">Add +</button>
+      </div>
+
+      <h3>My Products</h3>
+
+      <div class="result"></div>
+    </div>
+
+    <script>
+      const product = document.querySelector(".product");
+      const add = document.querySelector(".add");
+      const result = document.querySelector(".result");
+
+      add.addEventListener("click", () => {
+        if (product.value === "") {
+          result.textContent = "Enter your product";
+        } else {
+          const thing = document.createElement("p");
+          thing.textContent = product.value;
+          result.appendChild(thing);
+
+          const del = document.createElement("button");
+          del.textContent = "Delate";
+          del.style.backgroundColor = "purple";
+          del.style.color = "white";
+          del.style.padding = "10px";
+          del.style.borderRadius = "10px";
+          thing.appendChild(del);
+
+          const done = document.createElement("button");
+          done.textContent = "done";
+          done.style.backgroundColor = "purple";
+          done.style.color = "white";
+          done.style.padding = "10px";
+          done.style.borderRadius = "10px";
+          thing.appendChild(done);
+
+          del.addEventListener("click", () => {
+            thing.remove();
+          });
+
+          done.addEventListener("click", () => {
+            thing.style.textDecoration = "line-through";
+          });
+        }
+        product.value = "";
+      });
+    </script>
+  </body>
+</html>

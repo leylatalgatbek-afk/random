@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4eff7;
+        min-height: 100vh;
+        padding: 40px 15px;
+      }
+
+      .app {
+        max-width: 650px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px #70558115;
+      }
+
+      h1 {
+        text-align: center;
+        color: #705581;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #999;
+        margin-bottom: 30px;
+        font-size: 14px;
+      }
+
+      .stats {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .stat {
+        flex: 1;
+        background: #f8f4fa;
+        padding: 18px;
+        border-radius: 12px;
+        text-align: center;
+      }
+
+      .stat h3 {
+        color: #705581;
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+
+      .stat p {
+        color: #999;
+        font-size: 13px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      button {
+        flex: 1;
+        padding: 13px;
+        border: none;
+        border-radius: 9px;
+        background: #a987bd;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background: #8e6ca4;
+      }
+
+      .result {
+        display: grid;
+        gap: 12px;
+      }
+
+      .card {
+        background: #f8f4fa;
+        padding: 18px;
+        border-radius: 12px;
+        border-left: 4px solid #a987bd;
+      }
+
+      .card h3 {
+        color: #705581;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: #777;
+        font-size: 14px;
+        margin-top: 5px;
+      }
+
+      @media (max-width: 450px) {
+        .stats {
+          flex-direction: column;
+        }
+
+        .app {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <h1>Student Dashboard</h1>
+      <p class="subtitle">Manage your student list</p>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>06</h3>
+          <p>Total Students</p>
+        </div>
+
+        <div class="stat">
+          <h3>18+</h3>
+          <p>Adult Students</p>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="all">Show All</button>
+        <button class="filter">Show 18+</button>
+      </div>
+
+      <div class="result"></div>
+    </div>
+
+    <script>
+      const students = [
+        { name: "Aruzhan", age: 17, course: "Frontend" },
+        { name: "Dias", age: 20, course: "Backend" },
+        { name: "Amina", age: 19, course: "Design" },
+        { name: "Alikhan", age: 16, course: "Frontend" },
+        { name: "Leyla", age: 18, course: "JavaScript" },
+        { name: "Madina", age: 21, course: "Python" },
+      ];
+
+      const btnall = document.querySelector(".all");
+      const btnfil = document.querySelector(".filter");
+      const result = document.querySelector(".result");
+
+      btnall.addEventListener("click", () => {
+        result.innerHTML = "";
+        students.forEach((student) => {
+          result.innerHTML += `
+  <div class="card">
+    <h3>${student.name}</h3>
+    <p>Age: ${student.age}</p>
+    <p>Course: ${student.course}</p>
+  </div>
+`;
+        });
+      });
+
+      btnfil.addEventListener("click", () => {
+        result.innerHTML = "";
+        const goo = students.filter((next) => {
+          return next.age >= 18;
+        });
+        goo.forEach((nice) => {
+          result.innerHTML += `
+  <div class="card">
+    <h3>${nice.name}</h3>
+    <p>Age: ${nice.age}</p>
+    <p>Course: ${nice.course}</p>
+  </div>
+`;
+        });
+      });
+    </script>
+  </body>
+</html>
